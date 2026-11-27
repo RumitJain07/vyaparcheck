@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<title>OneFixAway Calculators</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OneFixAway"><meta name="theme-color" content="#0B1F3A">
+<style>
+:root{--navy:#0B1F3A;--navy2:#13294B;--or:#FF6B2C;--or2:#FFF1EA;--bg:#F5F6F8;--card:#fff;--ink:#14171F;--mut:#6B7280;--line:#E3E6EB;--good:#0F8A5F;--bad:#C2410C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{font-weight:900;font-size:38px;line-height:.92;letter-spacing:-.5px}
+.logo .mark b{color:var(--or)}
+.logo .sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D8;border-left:2px solid var(--or);padding-left:12px}
+.logo .sub strong{display:block;color:#fff;font-size:15px;letter-spacing:.02em;text-transform:none;margin-bottom:2px}
+main{max-width:620px;margin:auto;padding:16px 16px 110px}
+.intro{margin:6px 2px 16px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:128px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.tile:active{transform:scale(.98)}
+.tile .ic{width:38px;height:38px;border-radius:12px;background:var(--or2);display:grid;place-items:center;font-size:20px}
+.tile b{font-size:16px}.tile span{font-size:13px;color:var(--mut);line-height:1.35}
+.bar{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.back{border:1px solid var(--line);background:#fff;border-radius:12px;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--ink)}
+.bar h1{font-size:21px;margin:0}
+.when{background:var(--or2);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.f{margin-bottom:12px}.f:last-child{margin-bottom:0}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.f small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.inp:focus-within{border-color:var(--navy)}
+.inp i{font-style:normal;color:var(--mut);padding:0 0 0 12px;font-weight:600}.inp i.r{padding:0 12px 0 0}
+input,textarea{flex:1;width:100%;border:0;outline:0;padding:13px 12px;font:17px/1.2 system-ui,-apple-system,sans-serif;background:transparent;color:#14171F;-webkit-text-fill-color:#14171F;min-width:0}
+input::placeholder,textarea::placeholder{color:#A0A6B1;-webkit-text-fill-color:#A0A6B1}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.row .f{margin-bottom:12px}
+.res{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.res .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#AFC0D8}
+.res .big{font-size:34px;font-weight:800;margin:4px 0 6px;color:#fff}
+.res .big.or{color:var(--or)}
+.res p{margin:0;color:#DCE4EF;font-size:15px}
+.res .warn{margin-top:10px;background:rgba(255,107,44,.16);color:#FFD2BF;border-radius:10px;padding:8px 10px;font-size:14px}
+.res .more{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res .more div{background:var(--navy2);border-radius:12px;padding:10px}
+.res .more small{display:block;color:#AFC0D8;font-size:12px}.res .more b{font-size:17px}
+.empty{color:#AFC0D8;font-size:15px}
+.steps{display:none;margin-top:12px;border-top:1px solid #2A4066;padding-top:10px}
+.steps.on{display:block}.steps ol{margin:0;padding-left:20px;color:#DCE4EF;font-size:14px}.steps li{margin-bottom:5px}
+.lnk{background:none;border:0;color:var(--or);font:600 14px system-ui,sans-serif;padding:10px 0 0;cursor:pointer}
+.ex{width:100%;border:1.5px dashed var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:12px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--or);color:#fff;border:0;border-radius:999px;padding:15px 26px;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(255,107,44,.35);cursor:pointer;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(11,31,58,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.panel{background:#fff;width:100%;max-width:620px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.panel h2{margin:0 0 4px;font-size:20px}.panel .mut{color:var(--mut);font-size:14px;margin:0 0 14px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font:700 16px system-ui,sans-serif;background:var(--navy);color:#fff;cursor:pointer;margin-top:6px}
+.btn.ghost{background:#fff;color:var(--mut);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:4px 0}
+.ok{text-align:center;padding:20px 0}.ok .tick{width:64px;height:64px;border-radius:50%;background:#E7F6EF;color:var(--good);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+</style></head><body>
+<header><div class="logo"><div class="mark"><b>O</b>ne<b>F</b>ix<br><b>A</b>way!</div><div class="sub"><strong>OneFixAway</strong>Business Calculators</div></div></header>
+<main>
+<section id="home">
+<p class="intro">Apne business ke faisle ab andaaze se nahi, number se. Calculator chuno, apne number daalo, jawab turant.</p>
+<div class="grid" id="tiles"></div>
+<footer>OneFixAway · Har business bas ek fix door</footer>
+</section>
+<section id="calc" class="hide">
+<div class="bar"><button class="back" id="back" aria-label="Back">←</button><h1 id="ct"></h1></div>
+<div class="when" id="cw"></div>
+<div class="res" id="res"></div>
+<div class="card"><h3>Apne number daalo</h3><div id="fields"></div></div>
+<button class="ex" id="exb">Example se samjho</button>
+</section>
+</main>
+<button class="fab" id="fab">💬 Rumit se baat karo</button>
+<div class="sheet" id="sheet"><div class="panel">
+<div id="formv"><h2>Rumit se baat karo</h2><p class="mut">Apni details chhod do, Rumit khud aapse contact karega.</p>
+<div class="f"><label>Aapka naam</label><div class="inp"><input id="fn" autocomplete="name" placeholder="Jaise: Amit Sharma"></div></div>
+<div class="f"><label>Business ka naam</label><div class="inp"><input id="fb" placeholder="Jaise: Brew Corner Cafe"></div></div>
+<div class="f"><label>Contact number</label><div class="inp"><i>+91</i><input id="fp" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number"></div></div>
+<div class="f"><label>Kis cheez mein madad chahiye? <span style="font-weight:400;color:var(--mut)">(optional)</span></label><div class="inp"><textarea id="fm" rows="2" placeholder="Jaise: staff tikta nahi"></textarea></div></div>
+<div class="err" id="fe"></div>
+<button class="btn" id="fs">Bhejo</button><button class="btn ghost" id="fc">Band karo</button></div>
+<div id="okv" class="ok hide"><div class="tick">✓</div><h2>Shukriya!</h2><p class="mut">Rumit jaldi aapse contact karega.</p><button class="btn" id="fo">Theek hai</button></div>
+</div></div>
+<script>
+const ENDPOINT='';// Google Apps Script web app URL (setup pending)
+const $=i=>document.getElementById(i),N=v=>parseFloat(v),has=v=>v!==''&&!isNaN(N(v));
+const R=n=>(n<0?'−₹':'₹')+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const P=x=>(x*100).toFixed(Math.abs(x)<0.1?1:0)+'%';
+const nice=x=>Math.ceil((x+1)/50)*50-1;
+const C=[
+{id:'disc',ic:'🏷️',t:'Discount',s:'Discount dena faayde ka hai ya nahi?',
+w:'Discount ya sale lagane se pehle. Discount ka poora paisa aapki bachat se katta hai, isliye pehle dekho kitni extra bikri chahiye.',
+f:[{k:'m',l:'₹100 bechne par kitna bachta hai?',u:'%',ph:'40',ex:75,h:'Saamaan ki cost nikaal ke. Rent/salary mat jodo.'},{k:'d',l:'Kitna discount dena hai?',u:'%',ph:'10',ex:20},{k:'s',l:'Mahine ki bikri (optional)',pre:'₹',ph:'3,00,000',ex:300000}],
+c:v=>{if(!has(v.m)||!has(v.d))return null;const m=N(v.m),d=N(v.d);
+if(d>=m)return{big:'Ghaata!',or:1,line:'Ye discount aapki bachat se bada hai, har bikri par nuksaan hoga. Ise mat lagao.',steps:[`₹100 ki bikri par bachat ₹${m}`,`${d}% discount ke baad daam ₹${100-d}, saamaan ki cost ₹${100-m}`,`Bachat = ₹${100-d} − ₹${100-m} = ₹${m-d} (minus mein)`]};
+const need=d/(m-d),cust=Math.round(100*(1+need));
+const more=has(v.s)?[['Ab chahiye mahine ki bikri',R(N(v.s)*(1+need))],['Abhi ki bikri',R(N(v.s))]]:null;
+return{lbl:'Barabar rehne ke liye chahiye',big:'+'+P(need)+' bikri',line:`Har 100 customer ki jagah ${cust} customer aayenge, tab jaake utna hi kamaoge jitna bina discount ke kama rahe ho.`,more,
+warn:need>0.3?'30% se zyada extra bikri chahiye. Aksar itni nahi aati, to ye discount ghaate ka sauda ban sakta hai.':'',
+steps:[`Pehle: ₹100 ki bikri par bachat ₹${m}`,`Discount ke baad: daam ₹${100-d}, cost wahi ₹${100-m}, bachat sirf ₹${m-d}`,`Wahi ₹${m} kamane ke liye: ${m} ÷ ${m-d} = ${(m/(m-d)).toFixed(2)} guna bikri`,`Yaani ${P(need)} zyada bikri (formula: discount ÷ (bachat% − discount))`]}}},
+{id:'combo',ic:'🍔',t:'Combo',s:'Combo ka sahi rate kya ho?',
+w:'Jab customer ek hi cheez lekar chala jaata hai. Combo tab faayde ka hai jab wo bill badhaye.',
+f:[{k:'p1',l:'Cheez 1 ka daam',pre:'₹',ph:'150',ex:150,g:1},{k:'c1',l:'Cheez 1 ki cost',pre:'₹',ph:'40',ex:40,g:1},{k:'p2',l:'Cheez 2 ka daam',pre:'₹',ph:'150',ex:150,g:2},{k:'c2',l:'Cheez 2 ki cost',pre:'₹',ph:'50',ex:50,g:2},{k:'p3',l:'Cheez 3 ka daam (opt.)',pre:'₹',ph:'—',g:3},{k:'c3',l:'Cheez 3 ki cost',pre:'₹',ph:'—',g:3},{k:'cp',l:'Combo ka rate (optional)',pre:'₹',ph:'Khaali chhodo to sujhaav milega',ex:249},{k:'t',l:'Combo par kam se kam kitna bachna chahiye?',u:'%',ph:'60',h:'Khaali chhodo to 60% maanenge.'}],
+c:v=>{if(![v.p1,v.c1,v.p2,v.c2].every(has))return null;const it=[[N(v.p1),N(v.c1)],[N(v.p2),N(v.c2)]];if(has(v.p3)&&has(v.c3))it.push([N(v.p3),N(v.c3)]);
+const sp=it.reduce((a,x)=>a+x[0],0),sc=it.reduce((a,x)=>a+x[1],0),t=has(v.t)?N(v.t)/100:.6,minP=sc/(1-t),cp=has(v.cp)?N(v.cp):nice(minP);
+const cpf=cp-sc,up=cpf-(it[0][0]-it[0][1]),loss=cpf-(sp-sc),share=up>0&&loss<0?-loss/(up-loss):null;
+return{lbl:has(v.cp)?'Combo par bachat':'Sujhaya combo rate',big:has(v.cp)?R(cpf):'₹'+cp,line:has(v.cp)?`Combo margin ${P(cpf/cp)}. Alag-alag lene par ₹${sp} hota.`:`Is rate par bachat ${R(cpf)} (${P(cpf/cp)}). Alag-alag ₹${sp}.`,
+more:[['Sirf cheez 1 lene wala combo le',(up>=0?'+':'')+R(up)],['Jo sab waise bhi leta',R(loss)]],
+warn:cp<minP?`Ye rate ${Math.round(t*100)}% bachat se neeche hai. Kam se kam ₹${Math.ceil(minP)} rakho.`:(share!==null?`Combo lene walon mein se kam se kam ${Math.ceil(share*100)}% aise hone chahiye jo pehle sirf ek cheez lete the. Isliye combo un cheezon ka banao jo log aam taur par saath nahi lete.`:''),
+steps:[`Alag-alag daam: ${it.map(x=>'₹'+x[0]).join(' + ')} = ₹${sp}, kul cost ₹${sc}`,`Minimum rate = cost ÷ (1 − ${Math.round(t*100)}%) = ₹${sc} ÷ ${(1-t).toFixed(2)} = ₹${Math.ceil(minP)}`,`Combo ₹${cp} par bachat = ₹${cp} − ₹${sc} = ₹${cpf}`,`Jo sirf cheez 1 leta (bachat ₹${it[0][0]-it[0][1]}) wo combo le: ${up>=0?'+':''}${R(up)}`,`Jo sab waise bhi leta (bachat ₹${sp-sc}) wo combo le: ${R(loss)}`]}}},
+{id:'staff',ic:'👥',t:'Staff Retention',s:'Staff ka jaana kitna padta hai?',
+w:'Jab staff baar baar chhod deta hai. Staff ke jaane ka nuksaan bill mein nahi dikhta, par hota hai.',
+f:[{k:'n',l:'Kitna staff hai?',u:'log',ph:'5',ex:5},{k:'sal',l:'Average salary (mahina)',pre:'₹',ph:'12,000',ex:12000},{k:'L',l:'Saal mein kitne chhod dete hain?',u:'log',ph:'3',ex:3},{k:'wk',l:'Naye bande ko set hone mein kitne hafte?',u:'hafte',ph:'3',h:'Khaali chhodo to 3 hafte maanenge (us dauran aadha kaam).'},{k:'vac',l:'Khaali jagah ka nuksaan (ek baar)',pre:'₹',ph:'Aadhi salary',h:'Dheemi service, kam bikri. Khaali chhodo to aadhi salary maanenge.'},{k:'bo',l:'Retention bonus (har staff, saal ka)',pre:'₹',ph:'3,000',h:'Jaise 3 mahine pe ₹1,000 + 6 mahine pe ₹2,000.'},{k:'L2',l:'Bonus ke baad kitne chhodenge? (andaaza)',u:'log',ph:'Aadhe'}],
+c:v=>{if(![v.n,v.sal,v.L].every(has))return null;const n=N(v.n),s=N(v.sal),L=N(v.L),wk=has(v.wk)?N(v.wk):3,vac=has(v.vac)?N(v.vac):s/2,bo=has(v.bo)?N(v.bo):3000,L2=has(v.L2)?N(v.L2):Math.floor(L/2);
+const tr=s*(wk/4)*.5,per=tr+vac,now=L*per,sch=n*bo+L2*per,sv=now-sch;
+return{lbl:'Staff jaane ka saal ka nuksaan',big:R(now),or:1,line:`Ek bande ke jaane ka nuksaan lagbhag ${R(per)}.`,more:[['Bonus scheme ka kul kharcha',R(sch)],[sv>=0?'Scheme se bachat':'Scheme ka extra kharcha',R(Math.abs(sv))]],
+warn:sv<0?'Sirf rupaye mein scheme mehngi pad rahi hai. Asli faayda behtar service aur owner ka sukoon hai, ye bhi socho.':'',
+steps:[`Seekhne ka nuksaan: ₹${s.toLocaleString('en-IN')} × ${wk} hafte ÷ 4 × 50% kaam = ${R(tr)}`,`Khaali jagah ka nuksaan: ${R(vac)}`,`Ek bande ka nuksaan = ${R(per)}; × ${L} log = ${R(now)}/saal`,`Bonus: ${n} staff × ${R(bo)} = ${R(n*bo)}`,`Bonus ke baad ${L2} log chhodein: ${R(L2*per)}. Kul ${R(sch)}`]}}},
+{id:'inc',ic:'🎯',t:'Staff Incentive',s:'Bechne par staff ko kitna dein?',
+w:'Jab staff upsell ya add-on nahi bechta. Incentive sirf extra bikri par milta hai, isliye owner kabhi ghaate mein nahi.',
+f:[{k:'p',l:'Item ka daam',pre:'₹',ph:'110',ex:110},{k:'c',l:'Item ki cost',pre:'₹',ph:'35',ex:35},{k:'i',l:'Staff ko har item par',pre:'₹',ph:'10',ex:10},{k:'x',l:'Roz kitne extra bikenge?',u:'item',ph:'15',ex:15},{k:'dy',l:'Mahine mein kitne din khula?',u:'din',ph:'30'}],
+c:v=>{if(![v.p,v.c,v.i,v.x].every(has))return null;const p=N(v.p),c=N(v.c),i=N(v.i),x=N(v.x),dy=has(v.dy)?N(v.dy):30,op=p-c-i,q=x*dy;
+if(op<=0)return{big:'Ghaata!',or:1,line:'Incentive item ki bachat se bada hai. Incentive kam karo.',steps:[`Bachat = ₹${p} − ₹${c} − ₹${i} = ₹${op}`]};
+return{lbl:'Owner ki extra kamai / mahina',big:R(op*q),line:`Staff ko mahine mein ${R(i*q)} milenge, aur owner ke paas har item par ₹${op} bachenge.`,more:[['Mahine mein extra item',q.toLocaleString('en-IN')],['Staff ka incentive',R(i*q)]],
+steps:[`Item ki bachat: ₹${p} − ₹${c} = ₹${p-c}`,`Staff ko ₹${i} dene ke baad owner ke paas ₹${op}`,`Roz ${x} × ${dy} din = ${q} item`,`Owner: ${q} × ₹${op} = ${R(op*q)}; Staff: ${q} × ₹${i} = ${R(i*q)}`]}}},
+{id:'loy',ic:'⭐',t:'Loyalty',s:'Kitne visit pe kya free dena safe hai?',
+w:'Jab customer ek baar aake wapas nahi aata. Free cheez aapko sirf cost mein padti hai, customer ko poore daam ki lagti hai.',
+f:[{k:'n',l:'Kitne visit ke baad free?',u:'visit',ph:'5',ex:5},{k:'b',l:'Ek visit ka average bill',pre:'₹',ph:'120',ex:120},{k:'fc',l:'Free cheez ki cost (daam nahi)',pre:'₹',ph:'30',ex:30},{k:'fp',l:'Free cheez ka daam (optional)',pre:'₹',ph:'120',ex:120}],
+c:v=>{if(![v.n,v.b,v.fc].every(has))return null;const n=N(v.n),b=N(v.b),fc=N(v.fc),tot=n*b,e=fc/tot;
+return{lbl:'Aapka asli discount',big:P(e),line:has(v.fp)?`Customer ko ₹${N(v.fp)} ka gift lagta hai, aapko sirf ₹${fc} padta hai.`:`${n} visit mein ₹${tot.toLocaleString('en-IN')} ki bikri par sirf ₹${fc} ka kharcha.`,
+more:[['Loyalty ka kharcha',R(fc)],['Itni bikri par 10% off',R(tot*.1)]],warn:e>0.15?'15% se zyada asli discount hai. Visit badhao ya chhoti cheez free do.':'',
+steps:[`${n} visit × ₹${b} = ₹${tot.toLocaleString('en-IN')} ki bikri`,`Free cheez ki cost ₹${fc}`,`Asli discount = ₹${fc} ÷ ₹${tot.toLocaleString('en-IN')} = ${P(e)}`,`Tulna: 10% off mein ${R(tot*.1)} jaate, aur wapas aane ki koi wajah nahi`]}}},
+{id:'rate',ic:'📈',t:'Rate Badhao',s:'Rate badhaye to customer jayenge?',
+w:'Jab bachat kam hai aur rate badhane se darr lagta hai. Rate badhane ka poora paisa bachat mein jaata hai.',
+f:[{k:'m',l:'₹100 bechne par kitna bachta hai?',u:'%',ph:'65',ex:65,h:'Saamaan ki cost nikaal ke.'},{k:'r',l:'Rate kitna badhana hai?',u:'%',ph:'5',ex:5},{k:'cu',l:'Roz kitne customer (optional)',u:'log',ph:'80',ex:80}],
+c:v=>{if(!has(v.m)||!has(v.r))return null;const m=N(v.m),r=N(v.r),be=r/(m+r);
+return{lbl:'Itne customer kho ke bhi safe',big:P(be),line:has(v.cu)?`Roz ${N(v.cu)} mein se lagbhag ${Math.floor(N(v.cu)*be)} customer kam bhi aayein, tab bhi kamai barabar rahegi.`:`100 mein se ${Math.floor(be*100)} customer chale bhi jaayein, tab bhi nuksaan nahi.`,
+more:[['₹100 par bachat pehle','₹'+m],['Rate badhane ke baad','₹'+(m+r)]],
+steps:[`Pehle: ₹100 ki bikri par bachat ₹${m}`,`${r}% badhane ke baad daam ₹${100+r}, cost wahi ₹${100-m}, bachat ₹${m+r}`,`Wahi kamai ke liye chahiye ${m} ÷ ${m+r} = ${(m/(m+r)*100).toFixed(1)}% customer`,`Yaani ${P(be)} customer kho sakte ho (formula: badhotri ÷ (bachat% + badhotri))`]}}}];
+$('tiles').innerHTML=C.map(c=>`<button class="tile" data-id="${c.id}"><div class="ic">${c.ic}</div><b>${c.t}</b><span>${c.s}</span></button>`).join('');
+let cur=null,open=false;
+function show(id){cur=C.find(c=>c.id===id);if(!cur){$('calc').classList.add('hide');$('home').classList.remove('hide');return}
+$('home').classList.add('hide');$('calc').classList.remove('hide');$('ct').textContent=cur.t;$('cw').innerHTML='<b>Kab use karein:</b> '+cur.w;open=false;
+let h='',g=null;cur.f.forEach(f=>{const box=`<div class="f"><label>${f.l}</label><div class="inp">${f.pre?`<i>${f.pre}</i>`:''}<input data-k="${f.k}" type="number" inputmode="decimal" placeholder="${f.ph||''}">${f.u?`<i class="r">${f.u}</i>`:''}</div>${f.h?`<small>${f.h}</small>`:''}</div>`;
+if(f.g){if(g!==f.g){if(g)h+='</div>';h+='<div class="row">';g=f.g}h+=box}else{if(g){h+='</div>';g=null}h+=box}});if(g)h+='</div>';
+$('fields').innerHTML=h;$('fields').querySelectorAll('input').forEach(i=>i.oninput=calc);calc();window.scrollTo(0,0)}
+function vals(){const v={};$('fields').querySelectorAll('input').forEach(i=>v[i.dataset.k]=i.value.trim());return v}
+function calc(){const r=cur.c(vals());if(!r){$('res').innerHTML='<div class="lbl">Jawab</div><div class="empty">Neeche apne number daalo, jawab yahan turant aayega.</div>';return}
+$('res').innerHTML=`<div class="lbl">${r.lbl||'Jawab'}</div><div class="big${r.or?' or':''}">${r.big}</div><p>${r.line}</p>${r.more?`<div class="more">${r.more.map(m=>`<div><small>${m[0]}</small><b>${m[1]}</b></div>`).join('')}</div>`:''}${r.warn?`<div class="warn">${r.warn}</div>`:''}<button class="lnk" id="tg">${open?'Hisaab chhupao ▲':'Poora hisaab dekho ▼'}</button><div class="steps${open?' on':''}"><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;
+$('tg').onclick=()=>{open=!open;calc()}}
+$('exb').onclick=()=>{cur.f.forEach(f=>{const i=$('fields').querySelector(`[data-k="${f.k}"]`);i.value=f.ex!=null?f.ex:''});open=true;calc()};
+$('tiles').onclick=e=>{const t=e.target.closest('.tile');if(t)location.hash=t.dataset.id};
+$('back').onclick=()=>{location.hash=''};
+window.onhashchange=()=>show(location.hash.slice(1));show(location.hash.slice(1));
+// contact form
+const Q='ofa_leads';const qget=()=>{try{return JSON.parse(localStorage.getItem(Q)||'[]')}catch(e){return[]}},qset=l=>{try{localStorage.setItem(Q,JSON.stringify(l))}catch(e){}};
+function send(d){return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})}
+function flush(){if(!ENDPOINT||!navigator.onLine)return;const l=qget();if(!l.length)return;Promise.all(l.map(send)).then(()=>qset([])).catch(()=>{})}
+$('fab').onclick=()=>{$('formv').classList.remove('hide');$('okv').classList.add('hide');$('fe').textContent='';$('sheet').classList.add('on')};
+$('fc').onclick=$('fo').onclick=()=>$('sheet').classList.remove('on');
+$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')};
+$('fs').onclick=()=>{const d={name:$('fn').value.trim(),business:$('fb').value.trim(),phone:$('fp').value.replace(/\D/g,''),need:$('fm').value.trim(),time:new Date().toLocaleString('en-IN'),from:'OneFixAway Calculators'};
+if(!d.name||!d.business){$('fe').textContent='Naam aur business ka naam bhar dijiye.';return}
+if(d.phone.length!==10){$('fe').textContent='10 digit ka mobile number daaliye.';return}
+const done=()=>{$('formv').classList.add('hide');$('okv').classList.remove('hide');['fn','fb','fp','fm'].forEach(i=>$(i).value='')};
+if(ENDPOINT&&navigator.onLine){send(d).then(done).catch(()=>{qset(qget().concat([d]));done()})}else{qset(qget().concat([d]));done()}};
+window.addEventListener('online',flush);flush();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
