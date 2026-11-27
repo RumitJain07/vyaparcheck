@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<title>VyaparCheck</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="vc-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="VyaparCheck"><meta name="theme-color" content="#1d1d1f">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--acc:#0f766e;--acc2:#e8f3f1;--warn:#b45309;--line:#dedbd3;--gold:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+header b{letter-spacing:.5px}header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+main{max-width:640px;margin:auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:16px/1.3 system-ui,-apple-system,sans-serif;background:#fff;color:#1d1d1f;-webkit-text-fill-color:#1d1d1f}
+input::placeholder,textarea::placeholder{color:#a3a09a;-webkit-text-fill-color:#a3a09a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.f{margin-bottom:10px}
+.mut{color:var(--mut);font-size:12.5px}
+.lk{background:none;border:0;color:var(--acc);font:600 13px system-ui,sans-serif;padding:6px 0 0;cursor:pointer}
+.doors{display:grid;grid-template-columns:1fr;gap:8px}
+.door{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.door .n{width:30px;height:30px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+.door b{display:block}.door span{font-size:12.5px;color:var(--mut)}
+.door.on{border-color:var(--acc);background:var(--acc2)}.door.on .n{background:var(--acc);color:#fff}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:14px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn.s{background:#fff;color:var(--acc);border:1px solid var(--acc);margin-top:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{background:var(--acc2);border-radius:10px;padding:10px}.kpi small{color:var(--mut);display:block;font-size:12px}.kpi b{font-size:18px}
+.big{font-size:19px;font-weight:700;margin:2px 0 8px}
+.win{background:#fff7e8;border-radius:12px;padding:12px;margin-top:10px}
+.win .amt{font-size:24px;font-weight:800;color:var(--acc)}
+.calc{background:#f3f2ee;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.6}
+.blk{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.blk:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.blk h4{margin:0 0 6px;font-size:15px}
+ol{padding-left:20px;margin:6px 0}li{margin-bottom:6px}
+.metric{background:var(--acc2);border-radius:10px;padding:8px 10px;font-size:13.5px;margin-top:6px}
+.say{background:var(--ink);color:#fff;border-radius:12px;padding:12px;font-size:15px}
+.hide{display:none!important}
+.hist div{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hist button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:4px 8px}
+</style></head><body>
+<header><b>VYAPARCHECK</b><div><button id="cb" onclick="location.href='../index.html'">Calculators</button> <button id="hb">Records</button></div></header>
+<main>
+<div id="hist" class="card hist hide"><h2>Records</h2><div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn s" style="margin:0;padding:10px;font-size:14px" id="ex">Excel mein download</button><button class="btn s" style="margin:0;padding:10px;font-size:14px;color:#b91c1c;border-color:#b91c1c" id="da">Sab delete</button></div><div id="hl"></div></div>
+<div class="card"><h2>1 · Business</h2>
+<div class="g2 f"><div><label>Naam</label><input id="nm" placeholder="Brew Corner"></div><div><label>Area</label><input id="ar" placeholder="Vasai W"></div></div>
+<div class="f"><label>Kis cheez ka business</label><select id="ty"></select></div>
+<div class="f"><label>Owner ki problem (uske shabdon mein)</label><input id="pr" placeholder="Jaise: staff 2 mahine mein chhod deta hai"></div></div>
+<div class="card"><h2>2 · Numbers (jo pata ho)</h2>
+<div class="g2"><div class="f"><label>Mahine ka dhanda ₹</label><input id="sl" type="number" inputmode="numeric" placeholder="3,00,000"></div>
+<div class="f"><label>Mahine ka fix kharcha ₹</label><input id="fx" type="number" inputmode="numeric" placeholder="60,000"></div>
+<div class="f"><label>Margin %</label><input id="mg" type="number" inputmode="decimal" placeholder="Typical"></div>
+<div class="f"><label>Roz kitne customer</label><input id="cu" type="number" inputmode="numeric" placeholder="80"></div></div>
+<p class="mut" style="margin:0">Margin: ₹100 ki sale mein se sirf us maal ka material/cost minus karke kitna bachta hai. Rent, salary, bijli nahi. Khaali chhodoge to business type ka typical margin lega.</p>
+<button class="lk" id="mhb">Margin nahi pata? Rate aur cost daalo</button>
+<div id="mh" class="g2 hide" style="margin-top:8px"><div><label>Rate ₹</label><input id="mp" type="number" inputmode="decimal" placeholder="100"></div><div><label>Cost ₹</label><input id="mc" type="number" inputmode="decimal" placeholder="60"></div></div></div>
+<div class="card"><h2>3 · Kaunsa darwaza leak ho raha hai?</h2><div class="doors" id="doors"></div></div>
+<div class="card hide" id="bc"><h2>4 · Is darwaze ke blocker (jo lagu ho, tap karo)</h2><div class="chips" id="bl"></div></div>
+<div class="card"><h2>Mera note</h2><textarea id="rm" rows="2" placeholder="Jo dekha / suna"></textarea></div>
+<button class="btn" id="go">Plan banao</button>
+<div id="out" style="margin-top:12px"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),N=v=>parseFloat(v),R=n=>(n<0?'−₹':'₹')+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const T={kirana:['Kirana / General store',15],food:['Restaurant / Cafe',60],bakery:['Bakery / Sweets',55],salon:['Salon / Parlour',75],cloth:['Kapde / Boutique / Footwear',35],elec:['Mobile / Electronics',15],pharma:['Medical / Pharmacy',20],gym:['Gym / Fitness',85],coach:['Coaching / Tuition',85],service:['Service (tailor, laundry, repair)',60],other:['Kuch aur',35]};
+// doors: [title, sub, default lift %, lift label, blockers[[id,label,[solutions],metric]]]
+const D={
+aana:['Naye customer aana','Log dukaan tak aate hain?',10,'naye customer',[
+['dikh','Dukaan dikhti nahi / pata nahi chalti',['Bahar bada saaf board: naam ke saath "kya milta hai" bhi likho, 20 meter door se padha jaaye','Google Maps pe listing (ya theek karo): 10 photos, sahi timing, number','Gali ke mod pe chhota direction board'],'Har naye customer se poocho "humare baare mein kaise pata chala?" 2 hafte ka tally rakho, aur roz ke naye customer pehle vs baad gino.'],
+['online','Online kuch nahi (Google / Insta)',['Counter pe Google review ka QR, aur is hafte 10 khush customers se review maango','Insta pe hafte mein 2–3 reels, owner ka chehra aur best product','WhatsApp Business catalogue banao aur status pe roz 1 photo'],'Google profile mein "calls" aur "directions" ka number har hafte dekho. Naye customer badhe ya nahi.'],
+['wajah','Aane ki koi khaas wajah nahi (sab jaisa hi)',['Ek signature cheez ya service jo aas-paas kahin nahi milti','Sirf pehli visit ke liye chhota offer','Aas-paas ke alag business ke saath tie-up (jaise gym aur juice wala)'],'Pehli visit wala offer kitne log use kar rahe hain, gino.'],
+['refer','Purane customer naye nahi laate',['"Dost laao, dono ko chhota gift" wala offer','Khush customer se WhatsApp pe share karne ko bolo, ready message ke saath'],'Referral coupon ya "kisne bheja" kitni baar aaya, gino.'],
+['time','Timing / location sahi nahi',['Jab aas-paas bheed hoti hai (office chhutti, school), tab khula ho','Google pe timing sahi karo'],'Naye time slot mein kitni sale hui, alag likho.']]],
+kharid:['Aane wale kharidte hain?','Dekh ke chale to nahi jaate?',10,'kharidne wale customer',[
+['rate','Rate saaf nahi / mol-bhaav hota hai',['Rate board ya rate list lagao, fixed rate','Rate ke saath value likho (warranty, fresh, original)'],'1 hafta tally: 10 mein se kitne kharid ke gaye. Pehle vs baad.'],
+['stock','Jo chahiye wo milta nahi',['Register: "kya dhoondh rahe the?" 1 hafte likho','Sabse zyada maange gaye 5 items rakho'],'Register mein "nahi mila" wale kam hue ya nahi.'],
+['disp','Display / dukaan confusing',['Best-seller entry pe aur aankh ke level pe','Light aur safai, trial ya chakhne ka mauka'],'Display badalne ke baad us item ki sale gino.'],
+['staffk','Staff dhyan nahi deta / pitch nahi karta',['Aate hi greet + 1 line ki pitch fix karo','Sale pe chhota incentive (Staff Incentive calculator)'],'Staff wise kitni sale hui, hafte ka hisaab.'],
+['pay','Payment ki dikkat',['UPI QR saaf jagah, card machine','"Cash nahi hai" wale ko UPI bolo'],'"Payment ki wajah se nahi liya" kitni baar hua, likho.'],
+['mehenga','Mehenga lagta hai / bagal wala sasta',['Aisi cheez rakho jo compare na ho (khaas item, service)','Rate kam mat karo, value dikhao: warranty, delivery, salah'],'Mol-bhaav ya "mehenga hai" kitni baar suna, tally karo.']]],
+bill:['Bill ka size','Ek baar mein kitne ka lete hain?',10,'average bill',[
+['addon','Add-on suggest nahi hota',['Har order pe ek add-on ki line fix karo ("saath mein ___?")','Add-on pe staff ko incentive (Staff Incentive calculator)'],'Average bill = din ki sale ÷ bill. Har hafte likho.'],
+['combo','Combo / package nahi hai',['2–3 cheezon ka combo, sahi rate pe (Combo calculator)','Combo ka board counter pe'],'Combo roz kitne bike, gino.'],
+['premium','Bada / premium option nahi',['Teen level: normal, achha, best','Bada size ya premium version rakho'],'Premium wale kitne log le rahe hain, gino.'],
+['impulse','Counter pe chhoti cheezein nahi',['Billing ke paas chhote, sasti cheezon ka rack'],'Rack ki cheezon ki roz ki sale.'],
+['delmin','Delivery / free ka koi minimum nahi',['"₹___ se upar free delivery" ya chhota gift'],'Order ka average size pehle vs baad.']]],
+wapas:['Customer wapas aana','Dobara aate hain?',10,'repeat visits',[
+['norec','Customer ka number / record nahi',['Har bill pe WhatsApp number lo, list aaj se','Register ya simple app mein naam, number, kya liya'],'List mein kitne number jude, aur kitne purane customer wapas aaye.'],
+['noremind','Yaad nahi dilate',['Hafte mein 1 message: naya maal / offer','Refill, service, birthday ka reminder'],'Message ke 3 din mein kitne aaye, gino.'],
+['exp','Experience kharab (wait, staff, quality upar-neeche)',['Recipe card / checklist taaki quality har baar same','Rush time pe ek extra haath, wait kam'],'Google rating aur shikayatein, mahine ka hisaab.'],
+['loyal','Wapas aane ka koi faayda nahi',['Loyalty card: kuch visit pe kuch free (Loyalty calculator)'],'Kitne card bane, kitne poore hue.'],
+['staffch','Staff baar baar badalta hai',['Fixed date pe salary, hafte ka off, chhota retention bonus','Naye bande ke liye checklist, taaki jaldi set ho'],'Regular customer kitne hain, mahine ka count.']]],
+bachat:['Paisa bachna','Jo kamaya, usme se kitna bachta hai?',2,'margin (points)',[
+['ratelow','Rate saalon se nahi badhaya',['Roz ki cheezon ko chhod ke baaki pe 3–5% rate badhao (Rate Badhao calculator)'],'Mahine ka profit aur customer count, pehle vs baad.'],
+['disc','Discount zyada dete hain',['Discount ka asli kharcha dekho (Discount calculator)','Discount ki jagah combo ya loyalty'],'Mahine mein discount pe kitna gaya, likho.'],
+['waste','Maal waste / pada rehta hai',['Har item ka reorder level likho','Pehle aaya, pehle becho; pada maal combo mein'],'Hafte ka waste ₹ mein likho.'],
+['fixed','Fix kharcha zyada (rent, bijli, staff)',['Staff ki shift rush ke hisaab se','Bijli ka audit: AC, light, fridge ka time'],'Fix kharcha ÷ dhanda = %, har mahine dekho.'],
+['udh','Udhaar fasa hai',['Udhaar ki limit aur 15 din ka rule','Sabse purane 5 ko polite reminder + UPI link'],'Kul udhaar har hafte likho, kam ho raha hai ya nahi.'],
+['supp','Supplier se rate achha nahi',['Cash ya advance pe 2–3% discount maango','Do supplier rakho, rate compare'],'Kharid ka rate pehle vs baad.']]]};
+$('ty').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('doors').innerHTML=Object.entries(D).map(([k,v],i)=>`<button class="door" data-d="${k}"><div class="n">${i+1}</div><div><b>${v[0]}</b><span>${v[1]}</span></div></button>`).join('');
+let door=null,lift=null;
+function showBl(sel){$('bc').classList.toggle('hide',!door);if(!door)return;$('bl').innerHTML=D[door][4].map(b=>`<div class="chip${(sel||[]).includes(b[0])?' on':''}" data-b="${b[0]}">${b[1]}</div>`).join('')}
+$('doors').onclick=e=>{const b=e.target.closest('.door');if(!b)return;door=b.dataset.d;lift=null;document.querySelectorAll('.door').forEach(x=>x.classList.toggle('on',x===b));showBl([])};
+$('bl').onclick=e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on')};
+$('mhb').onclick=()=>$('mh').classList.toggle('hide');
+['mp','mc'].forEach(i=>$(i).oninput=()=>{const p=N($('mp').value),c=N($('mc').value);if(p>0&&c>=0&&c<p)$('mg').value=Math.round((p-c)/p*1000)/10});
+function read(){return{nm:$('nm').value.trim(),ar:$('ar').value.trim(),ty:$('ty').value,pr:$('pr').value.trim(),sl:N($('sl').value)||0,fx:N($('fx').value)||0,mg:N($('mg').value)||0,cu:N($('cu').value)||0,door,bl:[...document.querySelectorAll('#bl .chip.on')].map(c=>c.dataset.b),rm:$('rm').value.trim(),lift}}
+function esc(s){return (s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+function run(d,keep){if(!d.door){$('out').innerHTML='<div class="card">Pehle darwaza chuno (step 3).</div>';return}
+const t=T[d.ty],dd=D[d.door],m=(d.mg||t[1])/100,s=d.sl,days=30,L=(d.lift!=null?d.lift:dd[2]);
+const bills=d.cu?d.cu*days:0,avg=bills&&s?s/bills:0,bach=s?s*m-d.fx:null;
+let gainS=0,gainP=0,calc='';
+if(s){if(d.door==='bachat'){gainP=s*L/100;gainS=0;calc=`Margin ${L} point badha: ${R(s)} × ${L}% = <b>${R(gainP)}</b> extra profit har mahine. Sale utni hi rehti hai, bas har ₹100 pe ₹${L} zyada bachta hai.`}
+else{gainS=s*L/100;gainP=gainS*m;calc=`${dd[3]} ${L}% badhe → extra sale ${R(s)} × ${L}% = ${R(gainS)}<br>Usme profit: ${R(gainS)} × ${Math.round(m*1000)/10}% margin = <b>${R(gainP)}</b> har mahine<br>Saal ka: ${R(gainP*12)}`}}
+const bls=dd[4].filter(b=>d.bl.includes(b[0])),list=bls.length?bls:dd[4].slice(0,2);
+let h=`<div class="card"><h2>Diagnosis · ${esc(d.nm)||'Business'}${d.ar?' · '+esc(d.ar):''}</h2>${d.pr?`<p style="margin:0 0 6px">"${esc(d.pr)}"</p>`:''}<div class="big">Leak: ${dd[0]}</div>
+${s?`<div class="kpis"><div class="kpi"><small>Mahine ka dhanda</small><b>${R(s)}</b></div><div class="kpi"><small>Andaazan bachat${d.fx?'':' (fix kharcha nahi diya)'}</small><b>${R(bach)}</b></div>${avg?`<div class="kpi"><small>Average bill</small><b>${R(avg)}</b></div><div class="kpi"><small>Mahine ke bill</small><b>${bills.toLocaleString('en-IN')}</b></div>`:''}</div>`:'<p class="mut">Dhanda daaloge to ₹ ka hisaab aayega.</p>'}
+${s?`<div class="win"><div class="mut">Agar ${dd[3]} ${L}${d.door==='bachat'?' point':'%'} sudhre</div><div class="amt">+${R(gainP)} profit / mahina</div>${gainS?`<div class="mut">Extra sale ${R(gainS)} / mahina · saal ka profit ${R(gainP*12)}</div>`:`<div class="mut">Saal ka ${R(gainP*12)}</div>`}
+<div style="margin-top:8px;display:flex;align-items:center;gap:8px"><label style="margin:0">Sudhar maan rahe ho</label><input id="lf" type="number" inputmode="decimal" value="${L}" style="width:80px;padding:6px"><span class="mut">${d.door==='bachat'?'point':'%'}</span></div>
+<div class="calc">${calc}</div></div>`:''}</div>`;
+h+=`<div class="card"><h2>Blocker aur solution</h2>${list.map(b=>`<div class="blk"><h4>${b[1]}</h4><ol>${b[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="metric"><b>Kaise pata chalega kaam kiya:</b> ${b[3]}</div></div>`).join('')}${bls.length?'':'<p class="mut">Koi blocker select nahi kiya, isliye sabse common 2 dikha rahe hain.</p>'}</div>`;
+if(s)h+=`<div class="card"><h2>Owner ko kaise bolo</h2><div class="say">"Aapke business mein '${dd[0]}' wali jagah se paisa nikal raha hai. Isko theek karke andaazan ${R(gainP)} har mahine extra bach sakta hai, yaani saal ka ${R(gainP*12)}."</div></div>`;
+h+=`<button class="btn s" id="cp">Owner ke liye WhatsApp summary copy karo</button>`;
+$('out').innerHTML=h;if(!keep)$('out').scrollIntoView({behavior:'smooth'});
+if($('lf'))$('lf').onchange=()=>{const v=N($('lf').value);d.lift=v>0?v:null;run(d,1);upd(d)};
+const txt=`*${d.nm||'Business'}*\n\nLeak: ${dd[0]}\n${s?`Faayda: andaazan +${R(gainP)} har mahine\n`:''}\n${list.map(b=>`*${b[1]}*\n${b[2].map((x,i)=>`${i+1}. ${x}`).join('\n')}\nKaise pata chalega: ${b[3]}`).join('\n\n')}`;
+$('cp').onclick=()=>{const ok=()=>$('cp').textContent='Copy ho gaya ✓';try{navigator.clipboard.writeText(txt).then(ok,()=>fb(txt,ok))}catch(e){fb(txt,ok)}}}
+function fb(t,ok){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+const K='vc_checks';function store(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}function save(l){try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}}
+function upd(d){const l=store();const i=l.findIndex(x=>x.t===d.t);if(i>=0){l[i]=d;save(l)}}
+$('go').onclick=()=>{const d=read();d.t=new Date().toLocaleString('en-IN');run(d);if(d.door){const l=store();l.unshift(d);save(l.slice(0,200))}};
+function fill(d){['nm','ar','ty','pr','rm'].forEach(i=>$(i).value=d[i]||'');['sl','fx','mg','cu'].forEach(i=>$(i).value=d[i]||'');door=d.door;document.querySelectorAll('.door').forEach(x=>x.classList.toggle('on',x.dataset.d===door));showBl(d.bl)}
+function showHist(){const l=store();$('hl').innerHTML=l.length?l.map((d,i)=>`<div><span>${esc(d.nm)||'—'}${d.ar?' · '+esc(d.ar):''}<br><span class="mut">${d.t} · ${d.door?D[d.door][0]:''}</span></span><span style="white-space:nowrap"><button data-i="${i}">Kholo</button> <button data-x="${i}" style="color:#b91c1c">Delete</button></span></div>`).join(''):'<p class="mut">Abhi kuch nahi.</p>';
+$('hl').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const d=l[b.dataset.i];fill(d);run(d);$('hist').classList.add('hide')});
+$('hl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(b.textContent!=='Pakka?'){b.textContent='Pakka?';return}l.splice(b.dataset.x,1);save(l);showHist()})}
+$('hb').onclick=()=>{$('hist').classList.toggle('hide');showHist()};
+$('da').onclick=()=>{const b=$('da');if(!store().length)return;if(b.textContent!=='Pakka? Sab hat jayega'){b.textContent='Pakka? Sab hat jayega';setTimeout(()=>b.textContent='Sab delete',4000);return}save([]);b.textContent='Sab delete';showHist()};
+$('ex').onclick=()=>{const l=store();if(!l.length)return;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const rows=[['Date','Naam','Area','Type','Problem','Dhanda','Fix kharcha','Margin %','Roz customer','Darwaza','Blockers','Sudhar','Note']].concat(l.map(d=>[d.t,d.nm,d.ar,T[d.ty]?T[d.ty][0]:d.ty,d.pr,d.sl||'',d.fx||'',d.mg||'',d.cu||'',d.door?D[d.door][0]:'',(d.bl||[]).map(k=>{const b=d.door&&D[d.door][4].find(x=>x[0]===k);return b?b[1]:k}).join('; '),d.lift!=null?d.lift:(d.door?D[d.door][2]:''),d.rm]));
+const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),fn='vyaparcheck-records.csv';
+try{const file=new File([csv],fn,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return}}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=fn;document.body.appendChild(a);a.click();a.remove()};
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
