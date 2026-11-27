@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
-<title>OneFixAway Calculators</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>OneFixAway Calculators</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ofa-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OneFixAway"><meta name="theme-color" content="#0B1F3A">
 <style>
 :root{--navy:#0B1F3A;--navy2:#13294B;--or:#FF6B2C;--or2:#FFF1EA;--bg:#F5F6F8;--card:#fff;--ink:#14171F;--mut:#6B7280;--line:#E3E6EB;--good:#0F8A5F;--bad:#C2410C}
@@ -53,7 +53,7 @@ input::placeholder,textarea::placeholder{color:#A0A6B1;-webkit-text-fill-color:#
 .lnk{background:none;border:0;color:var(--or);font:600 14px system-ui,sans-serif;padding:10px 0 0;cursor:pointer}
 .ex{width:100%;border:1.5px dashed var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:12px;font:600 15px system-ui,sans-serif;cursor:pointer}
 .cta{margin-top:16px;background:var(--or2);border:1px solid #FFD9C7;border-radius:18px;padding:16px}.cta b{display:block;font-size:17px;margin-bottom:4px}.cta span{display:block;font-size:14px;color:#5B4636;margin-bottom:8px}
-.tile:last-child:nth-child(odd){grid-column:span 2;min-height:auto}
+.tile:last-child:nth-child(odd){grid-column:span 2;justify-self:center;width:calc(50% - 6px)}
 .fab{font-size:15px!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--or);color:#fff;border:0;border-radius:999px;padding:15px 26px;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(255,107,44,.35);cursor:pointer;white-space:nowrap}
 .sheet{position:fixed;inset:0;background:rgba(11,31,58,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.on{display:flex}
