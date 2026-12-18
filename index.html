@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
-<title>OneFixAway Calculators</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ofa-icon-v3.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OneFixAway"><meta name="theme-color" content="#0B1F3A">
+<title>FC Calculators</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="fc-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FC Calculators"><meta name="theme-color" content="#0B1F3A">
 <style>
 :root{--navy:#0B1F3A;--navy2:#13294B;--or:#FF6B2C;--or2:#FFF1EA;--bg:#F5F6F8;--card:#fff;--ink:#14171F;--mut:#6B7280;--line:#E3E6EB;--good:#0F8A5F;--bad:#C2410C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,13 +69,13 @@ input::placeholder,textarea::placeholder{color:#A0A6B1;-webkit-text-fill-color:#
 .hide{display:none!important}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
 </style></head><body>
-<header><div class="logo"><div class="mark"><b>O</b>ne<b>F</b>ix<br><b>A</b>way!</div><div class="sub"><strong>OneFixAway</strong>Business Calculators</div></div></header>
+<header><div class="logo"><div class="mark">Finance<br><b>Check</b></div><div class="sub"><strong>FC Calculators</strong>Business Calculators</div></div></header>
 <main id="main">
 <section id="home">
 <p class="intro">Discount dena chahiye ya nahi? Combo ka rate kya rakhein? Apne numbers daalo, jawab turant milega.</p>
 <div class="grid" id="tiles"></div>
 <div class="cta" id="cta2"><b>🔥 Apne business ki koi specific problem solve karwani hai?</b><span>Customer kam aate hain, staff tikta nahi, profit nahi bachta? Rumit aapke saath baith ke ek problem solve karega.</span><button class="btn" id="cta2b">Abhi contact karo</button></div>
-<footer>OneFixAway</footer>
+<footer>FinanceCheck</footer>
 </section>
 <section id="calc" class="hide">
 <div class="bar"><button class="back" id="back" aria-label="Back">←</button><h1 id="ct"></h1></div>
@@ -178,7 +178,7 @@ $('fc').onclick=()=>view('pickv');
 $('ofm').onclick=()=>{$('fe').textContent='';view('formv')};
 $('oig').onclick=()=>{if(INSTA){location.href='https://ig.me/m/'+INSTA}else{view('formv');$('fe').textContent='Instagram link jaldi aayega. Abhi ke liye details chhod dijiye.'}};
 $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')};
-$('fs').onclick=()=>{const d={name:$('fn').value.trim(),business:$('fb').value.trim(),phone:$('fp').value.replace(/\D/g,''),need:$('fm').value.trim(),time:new Date().toLocaleString('en-IN'),from:'OneFixAway Calculators'};
+$('fs').onclick=()=>{const d={name:$('fn').value.trim(),business:$('fb').value.trim(),phone:$('fp').value.replace(/\D/g,''),need:$('fm').value.trim(),time:new Date().toLocaleString('en-IN'),from:'FC Calculators'};
 if(!d.name||!d.business){$('fe').textContent='Naam aur business ka naam bhar dijiye.';return}
 if(d.phone.length!==10){$('fe').textContent='10 digit ka mobile number daaliye.';return}
 const done=()=>{view('okv');['fn','fb','fp','fm'].forEach(i=>$(i).value='')};
