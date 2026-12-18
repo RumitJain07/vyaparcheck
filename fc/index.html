@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FinanceCard">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="fc-icon.png">
+<title>FinanceCard</title>
+<style>
+:root{--navy:#0B1F3A;--navy2:#13294B;--or:#FF6B2C;--or2:#FFF1EA;--bg:#F5F6F8;--card:#fff;--ink:#14171F;--mut:#6B7280;--line:#E3E6EB;--good:#0F8A5F;--bad:#C2410C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+header h1{margin:0;font-size:22px;letter-spacing:.2px}header h1 b{color:var(--or)}
+header p{margin:4px 0 0;opacity:.75;font-size:13px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.sec{background:var(--card);border-radius:16px;padding:14px 14px 6px;margin-bottom:14px;border:1px solid var(--line)}
+.sec h2{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.sec h2 span{color:var(--mut);font-weight:500;font-size:12px}
+label{display:block;margin-bottom:10px}
+label>span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+.inp:focus-within{border-color:var(--navy)}
+.inp i{font-style:normal;color:var(--mut);font-size:14px}
+.inp input{flex:1;border:0;outline:0;font:500 16px system-ui,sans-serif;padding:11px 6px;background:transparent;min-width:0;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
+.item .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font:700 16px system-ui,sans-serif;background:var(--navy);color:#fff;cursor:pointer}
+.btn.or{background:var(--or)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btns{display:grid;gap:10px;margin:14px 0}
+.btns.two{grid-template-columns:1fr 1fr}
+.err{background:#FDECEC;color:#9B1C1C;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;display:none}
+#out{display:none}
+.wrap{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
+/* ---------- the card (A4 @ 794px) ---------- */
+#card{width:794px;background:#fff;color:#14171F;font:13px/1.45 "Helvetica Neue",Arial,sans-serif;transform-origin:top left}
+#card .top{background:#0B1F3A;color:#fff;padding:26px 34px 22px;display:flex;justify-content:space-between;align-items:flex-end}
+#card .brand{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+#card .brand b{color:#FF6B2C}
+#card .title{font-size:30px;font-weight:800;margin-top:4px}
+#card .title b{color:#FF6B2C}
+#card .biz{text-align:right}
+#card .biz .n{font-size:18px;font-weight:700}
+#card .biz .d{font-size:12px;opacity:.75;margin-top:2px}
+#card .body{padding:22px 34px 18px}
+#card .note{font-size:11.5px;color:#6B7280;margin-bottom:14px}
+#card .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#card .tile{border:1px solid #E3E6EB;border-radius:12px;padding:14px 16px}
+#card .tile.hero{background:#0B1F3A;color:#fff;border:0}
+#card .tile .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6B7280;font-weight:700}
+#card .tile.hero .k{color:#FFB48F}
+#card .tile .v{font-size:28px;font-weight:800;margin:4px 0 2px;color:#0B1F3A}
+#card .tile.hero .v{color:#fff}
+#card .tile .s{font-size:12.5px;color:#374151}
+#card .tile.hero .s{color:#D6DCE6}
+#card .num{display:inline-block;background:#FF6B2C;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px;margin-right:6px;font-weight:800}
+#card .full{grid-column:1/-1}
+#card .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px;background:#eee}
+#card .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;font-size:12px}
+#card .legend div{display:flex;align-items:center;gap:6px}
+#card .legend em{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+#card table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+#card th{text-align:right;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#6B7280;border-bottom:1.5px solid #E3E6EB;padding:6px 6px}
+#card th:first-child,#card td:first-child{text-align:left}
+#card td{text-align:right;padding:6px 6px;border-bottom:1px solid #F0F1F4}
+#card tr.top1 td{background:#FFF1EA;font-weight:700}
+#card .tag{font-size:10px;background:#0F8A5F;color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+#card .tag.sell{background:#13294B}
+#card .cmp{display:flex;gap:12px;margin-top:8px}
+#card .cmp div{flex:1;background:#F5F6F8;border-radius:10px;padding:10px 12px}
+#card .cmp b{display:block;font-size:22px;color:#0B1F3A}
+#card .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+#card .pl div{background:#F5F6F8;border-radius:10px;padding:10px 12px}
+#card .pl b{display:block;font-size:18px;color:#0B1F3A}
+#card .pos{color:#0F8A5F!important}#card .neg{color:#C2410C!important}
+#card .foot{border-top:1px solid #E3E6EB;margin:0 34px;padding:12px 0 22px;font-size:11px;color:#6B7280;display:flex;justify-content:space-between}
+#card .foot b{color:#0B1F3A}
+</style>
+</head>
+<body>
+<header>
+  <h1>Finance<b>Card</b></h1>
+  <p>FinanceCheck · numbers stay on this phone, nothing is saved or sent</p>
+</header>
+<main>
+<div id="form">
+  <div class="sec">
+    <h2>Business</h2>
+    <label><span>Business name (only printed on the card)</span><div class="inp"><input id="name" type="text" placeholder="e.g. Bubble Bee Café"></div></label>
+  </div>
+
+  <div class="sec">
+    <h2>Sales</h2>
+    <div class="row2">
+      <label><span>Avg daily sale</span><div class="inp"><i>₹</i><input id="daily" inputmode="decimal" placeholder="8000"></div></label>
+      <label><span>Days open / month</span><div class="inp"><input id="days" inputmode="numeric" placeholder="28"></div></label>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Monthly costs</h2>
+    <label><span>Purchase / raw material bill (per month)</span><div class="inp"><i>₹</i><input id="purchase" inputmode="decimal" placeholder="80000"></div></label>
+    <div class="row2">
+      <label><span>Rent</span><div class="inp"><i>₹</i><input id="rent" inputmode="decimal" placeholder="35000"></div></label>
+      <label><span>Staff salaries (total)</span><div class="inp"><i>₹</i><input id="staff" inputmode="decimal" placeholder="45000"></div></label>
+      <label><span>Electricity, gas, other fixed</span><div class="inp"><i>₹</i><input id="util" inputmode="decimal" placeholder="12000"></div></label>
+      <label><span>Loan EMI (if any)</span><div class="inp"><i>₹</i><input id="emi" inputmode="decimal" placeholder="0"></div></label>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Online orders <span>(leave 0 if none)</span></h2>
+    <div class="row2">
+      <label><span>Share of sales online</span><div class="inp"><input id="onl" inputmode="decimal" placeholder="20"><i>%</i></div></label>
+      <label><span>Zomato/Swiggy commission</span><div class="inp"><input id="comm" inputmode="decimal" placeholder="25"><i>%</i></div></label>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Top items <span>(up to 5, rough is fine)</span></h2>
+    <div id="items"></div>
+  </div>
+
+  <div class="err" id="err"></div>
+  <div class="btns"><button class="btn or" id="go">Generate FinanceCard</button></div>
+  <div class="btns"><button class="btn ghost" id="sample">Fill sample numbers</button><button class="btn ghost" id="clear">Clear all</button></div>
+</div>
+
+<div id="out">
+  <div class="btns two">
+    <button class="btn or" id="sharePdf">Share PDF</button>
+    <button class="btn" id="dlPdf">Download PDF</button>
+    <button class="btn ghost" id="dlXls">Excel (.xlsx)</button>
+    <button class="btn ghost" id="shareImg">Share image</button>
+  </div>
+  <div class="wrap" id="wrap"><div id="card"></div></div>
+  <p class="hint">Preview of the PDF (A4)</p>
+  <div class="btns"><button class="btn ghost" id="back">← Edit numbers</button></div>
+</div>
+</main>
+
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const N=5;
+// build item rows
+$('items').innerHTML=Array.from({length:N},(_,i)=>`
+<div class="item">
+  <label><span>Item ${i+1}</span><div class="inp"><input id="in${i}" type="text" placeholder="${['Cold coffee','Waffle','Sandwich','Pizza','Fries'][i]}"></div></label>
+  <div class="row3">
+    <label><span>Price</span><div class="inp"><i>₹</i><input id="ip${i}" inputmode="decimal"></div></label>
+    <label><span>Cost</span><div class="inp"><i>₹</i><input id="ic${i}" inputmode="decimal"></div></label>
+    <label><span>Sold / day</span><div class="inp"><input id="iq${i}" inputmode="decimal"></div></label>
+  </div>
+</div>`).join('');
+
+const num=id=>{const v=parseFloat(String($(id).value).replace(/[, ₹%]/g,''));return isFinite(v)?v:0};
+const R=v=>(v<0?'−':'')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const R1=v=>(v<-0.05?'−':'')+'₹'+Math.abs(Math.round(v*10)/10).toLocaleString('en-IN',{maximumFractionDigits:1});
+const P=v=>(Math.round(v*1000)/10).toLocaleString('en-IN',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function read(){
+  const d={name:$('name').value.trim()||'Your Business',daily:num('daily'),days:num('days'),purchase:num('purchase'),
+    rent:num('rent'),staff:num('staff'),util:num('util'),emi:num('emi'),onl:num('onl')/100,comm:num('comm')/100,items:[]};
+  for(let i=0;i<N;i++){const nm=$('in'+i).value.trim(),p=num('ip'+i),c=num('ic'+i),q=num('iq'+i);
+    if(nm||p) d.items.push({name:nm||('Item '+(i+1)),price:p,cost:c,qty:q});}
+  return d;
+}
+function validate(d){
+  if(d.daily<=0) return 'Enter the average daily sale.';
+  if(d.days<=0||d.days>31) return 'Days open per month should be between 1 and 31.';
+  if(d.onl<0||d.onl>1||d.comm<0||d.comm>1) return 'Percentages should be between 0 and 100.';
+  if(d.rent+d.staff+d.util+d.emi<=0) return 'Enter at least one fixed monthly cost (rent, staff, etc.).';
+  for(const it of d.items){ if(it.price<=0) return `Enter a price for "${it.name}".`; }
+  return '';
+}
+function calc(d){
+  const m={};
+  m.sales=d.daily*d.days;
+  m.rawPct=d.purchase/m.sales;
+  m.commPct=d.onl*d.comm;
+  m.contrib=1-m.rawPct-m.commPct;
+  m.fixed=d.rent+d.staff+d.util+d.emi;
+  m.beDaily=m.contrib>0?m.fixed/m.contrib/d.days:null;
+  m.beDay=m.contrib>0?Math.ceil(m.fixed/(d.daily*m.contrib)):null;
+  m.profit=m.sales*m.contrib-m.fixed;
+  const f=x=>x/m.sales*100;
+  m.split=[
+    {k:'Raw material',v:m.rawPct*100,c:'#13294B'},
+    {k:'Online commission',v:m.commPct*100,c:'#7C8BA1'},
+    {k:'Rent',v:f(d.rent),c:'#3B82F6'},
+    {k:'Staff',v:f(d.staff),c:'#8B5CF6'},
+    {k:'Utilities & other',v:f(d.util),c:'#F59E0B'},
+    {k:'Loan EMI',v:f(d.emi),c:'#94A3B8'}
+  ].filter(x=>x.v>0.05);
+  m.keep=100-m.split.reduce((a,x)=>a+x.v,0);
+  const fixedPer100=f(m.fixed);
+  m.counter=100-m.rawPct*100-fixedPer100;
+  m.online=m.counter-d.comm*100;
+  m.items=d.items.map(it=>{const mg=it.price-it.cost;return{...it,mg,mgPct:it.price>0?mg/it.price:0,earn:mg*it.qty}})
+    .sort((a,b)=>b.earn-a.earn||b.mgPct-a.mgPct);
+  if(m.items.length){
+    m.topEarn=m.items[0];
+    m.topSell=[...m.items].sort((a,b)=>b.qty-a.qty)[0];
+  }
+  return m;
+}
+
+function cardHTML(d,m){
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  // 1 break-even
+  let t1;
+  if(m.beDaily===null){
+    t1=`<div class="v neg">Not reachable</div><div class="s">Raw material and commission alone are taking ${P(m.rawPct+m.commPct)} of sales, so no sales level covers the fixed costs. Costs or prices need fixing first.</div>`;
+  }else{
+    const gap=(d.daily-m.beDaily)/m.beDaily;
+    t1=`<div class="v">${R(m.beDaily)} <span style="font-size:14px;font-weight:600;color:#FFB48F">/ day</span></div>
+      <div class="s">Minimum daily sale needed just to cover all costs. Current average is ${R(d.daily)}, which is <b style="color:${gap>=0?'#7EE2B8':'#FFB48F'}">${gap>=0?P(gap)+' above':P(-gap)+' below'}</b> this line.</div>`;
+  }
+  // 2 break-even day
+  let t2;
+  if(m.beDay===null) t2=`<div class="v neg">—</div><div class="s">Not available: costs exceed what sales can cover.</div>`;
+  else if(m.beDay>d.days) t2=`<div class="v neg">Not reached</div><div class="s">At the current average, a full month of ${d.days} working days does not cover the month's costs. Shortfall: about ${R(-m.profit)} per month.</div>`;
+  else t2=`<div class="v">Day ${m.beDay} <span style="font-size:14px;font-weight:600;color:#6B7280">of ${d.days}</span></div><div class="s">The first ${m.beDay} working days only cover costs. Sales after that are where the month's profit comes from.</div>`;
+  // 3 per 100
+  const keepCls=m.keep>=0?'pos':'neg';
+  const bar=m.split.map(x=>`<div style="width:${Math.max(0,x.v)}%;background:${x.c}"></div>`).join('')+(m.keep>0?`<div style="width:${m.keep}%;background:#0F8A5F"></div>`:'');
+  const leg=m.split.map(x=>`<div><em style="background:${x.c}"></em>${x.k}: ${R1(x.v)}</div>`).join('')+`<div><em style="background:#0F8A5F"></em><b>You keep: ${R1(m.keep)}</b></div>`;
+  const t3=`<div class="v ${keepCls}">${R1(m.keep)} <span style="font-size:14px;font-weight:600;color:#6B7280">of every ₹100 sale</span></div>
+    <div class="s">${m.keep>=0?'This is what actually reaches the owner after all monthly costs.':'Every ₹100 of sales currently costs more than ₹100 to run the business.'}</div>
+    <div class="bar">${bar}</div><div class="legend">${leg}</div>`;
+  // 4 items
+  let t4;
+  if(!m.items.length) t4=`<div class="s">Item-level figures were not provided, so this section is not available.</div>`;
+  else{
+    const rows=m.items.map((it,i)=>`<tr class="${i===0?'top1':''}"><td>${esc(it.name)}${it===m.topEarn?'<span class="tag">Top earner</span>':''}${it===m.topSell&&it!==m.topEarn?'<span class="tag sell">Top seller</span>':''}</td>
+      <td>${R(it.price)}</td><td>${R(it.cost)}</td><td>${R(it.mg)}</td><td>${P(it.mgPct)}</td><td>${Math.round(it.qty)}</td><td>${R(it.earn)}</td></tr>`).join('');
+    const msg=m.topSell&&m.topSell!==m.topEarn
+      ?`<b>${esc(m.topSell.name)}</b> sells the most, but <b>${esc(m.topEarn.name)}</b> earns the most per day (${R(m.topEarn.earn)} vs ${R(m.topSell.earn)}). Push ${esc(m.topEarn.name)} harder.`
+      :`<b>${esc(m.topEarn.name)}</b> is both the top seller and the top earner, earning ${R(m.topEarn.earn)} a day.`;
+    t4=`<div class="s">${msg}</div><table><tr><th>Item</th><th>Price</th><th>Cost</th><th>Margin</th><th>Margin %</th><th>Sold/day</th><th>Earns/day</th></tr>${rows}</table>`;
+  }
+  // 5 online vs counter
+  let t5;
+  if(d.onl<=0&&d.comm<=0) t5=`<div class="s">No online orders were reported, so this comparison is not available.</div>`;
+  else t5=`<div class="s">After raw material, the platform's cut and the month's fixed costs, out of every ₹100:</div>
+    <div class="cmp"><div>Counter order<b class="${m.counter>=0?'pos':'neg'}">${R1(m.counter)}</b></div><div>Online order<b class="${m.online>=0?'pos':'neg'}">${R1(m.online)}</b></div></div>
+    <div class="s" style="margin-top:6px">The ${R1(d.comm*100)} commission on every ₹100 online is the difference.</div>`;
+  return `
+  <div class="top"><div><div class="brand">Finance<b>Check</b></div><div class="title">Finance<b>Card</b></div></div>
+    <div class="biz"><div class="n">${esc(d.name)}</div><div class="d">${today}</div></div></div>
+  <div class="body">
+    <div class="note">Built from approximate monthly figures shared by the owner. All numbers are estimates for decision-making, not audited accounts.</div>
+    <div class="grid">
+      <div class="tile hero"><div class="k"><span class="num">1</span>Daily break-even sale</div>${t1}</div>
+      <div class="tile"><div class="k"><span class="num">2</span>Break-even point in the month</div>${t2}</div>
+      <div class="tile full"><div class="k"><span class="num">3</span>Where every ₹100 of sales goes</div>${t3}</div>
+      <div class="tile full"><div class="k"><span class="num">4</span>Which product really makes money</div>${t4}</div>
+      <div class="tile"><div class="k"><span class="num">5</span>Counter vs online order</div>${t5}</div>
+      <div class="tile"><div class="k">Monthly snapshot</div>
+        <div class="pl"><div>Sales<b>${R(m.sales)}</b></div><div>Costs<b>${R(m.sales-m.profit)}</b></div><div>${m.profit>=0?'Profit':'Loss'}<b class="${m.profit>=0?'pos':'neg'}">${R(Math.abs(m.profit))}</b></div></div>
+        <div class="s" style="margin-top:8px">Based on ${R(d.daily)} a day for ${d.days} days.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Prepared by <b>Rumit Jain</b> · FinanceCheck</span><span>Instagram: <b>@documentinglife.mypov</b></span></div>`;
+}
+
+let D,M;
+function fit(){const w=$('wrap').clientWidth;const s=w/794;$('card').style.transform=`scale(${s})`;$('wrap').style.height=($('card').offsetHeight*s)+'px'}
+$('go').onclick=()=>{
+  D=read();const e=validate(D);
+  if(e){$('err').textContent=e;$('err').style.display='block';return}
+  $('err').style.display='none';M=calc(D);
+  $('card').innerHTML=cardHTML(D,M);
+  $('form').style.display='none';$('out').style.display='block';
+  window.scrollTo(0,0);requestAnimationFrame(fit);
+};
+$('back').onclick=()=>{$('out').style.display='none';$('form').style.display='block';window.scrollTo(0,0)};
+window.addEventListener('resize',()=>{if($('out').style.display==='block')fit()});
+$('clear').onclick=()=>{document.querySelectorAll('#form input').forEach(i=>i.value='');$('err').style.display='none'};
+$('sample').onclick=()=>{
+  const s={name:'Sample Café',daily:9000,days:28,purchase:88000,rent:35000,staff:48000,util:14000,emi:0,onl:25,comm:25};
+  for(const k in s)$(k).value=s[k];
+  const it=[['Cold coffee',140,38,35],['Waffle',180,70,20],['Sandwich',150,60,18],['Pizza',260,120,10],['Fries',120,35,22]];
+  it.forEach((x,i)=>{$('in'+i).value=x[0];$('ip'+i).value=x[1];$('ic'+i).value=x[2];$('iq'+i).value=x[3]});
+};
+
+const fname=ext=>'FinanceCard_'+D.name.replace(/[^\w]+/g,'_').replace(/^_|_$/g,'')+'.'+ext;
+async function canvasOf(){
+  const c=$('card'),t=c.style.transform;c.style.transform='none';
+  try{return await html2canvas(c,{scale:2,backgroundColor:'#fff',windowWidth:794})}finally{c.style.transform=t}
+}
+async function pdfBlob(){
+  const cv=await canvasOf();const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297;
+  let h=cv.height*W/cv.width,w=W;if(h>H){w=W*H/h;h=H}
+  pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(W-w)/2,0,w,h);
+  return pdf.output('blob');
+}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function share(blob,name,type){
+  const file=new File([blob],name,{type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}
+  save(blob,name);
+}
+async function busy(btn,fn){const t=btn.textContent;btn.textContent='Working…';btn.disabled=true;try{await fn()}catch(e){alertBox(e)}finally{btn.textContent=t;btn.disabled=false}}
+function alertBox(e){$('err').textContent='Something went wrong: '+(e&&e.message||e);$('err').style.display='block';$('out').prepend($('err'))}
+$('sharePdf').onclick=e=>busy(e.target,async()=>share(await pdfBlob(),fname('pdf'),'application/pdf'));
+$('dlPdf').onclick=e=>busy(e.target,async()=>save(await pdfBlob(),fname('pdf')));
+$('shareImg').onclick=e=>busy(e.target,async()=>{const cv=await canvasOf();const b=await new Promise(r=>cv.toBlob(r,'image/png'));await share(b,fname('png'),'image/png')});
+$('dlXls').onclick=e=>busy(e.target,async()=>save(xlsxBlob(D,M),fname('xlsx')));
+
+/* ---------- Excel with live formulas ---------- */
+function xlsxBlob(d,m){
+  const X=XLSX.utils;const C=(v,z)=>typeof v==='number'?{t:'n',v,z}:{t:'s',v:String(v)};const F=(f,v,z)=>({t:'n',f,v:(typeof v==='number'&&isFinite(v))?v:0,z});
+  const rs='"₹"#,##0',r1='"₹"#,##0.0',pc='0.0%';
+  // Inputs sheet
+  const I=X.aoa_to_sheet([
+    ['FinanceCard inputs: change the values in column B and the FinanceCard sheet updates'],
+    ['Business name',d.name],
+    ['Average daily sale (₹)',d.daily],
+    ['Days open per month',d.days],
+    ['Purchase / raw material bill per month (₹)',d.purchase],
+    ['Rent per month (₹)',d.rent],
+    ['Staff salaries per month (₹)',d.staff],
+    ['Electricity, gas & other fixed per month (₹)',d.util],
+    ['Loan EMI per month (₹)',d.emi],
+    ['Share of sales from online orders',d.onl],
+    ['Online platform commission',d.comm],
+    [],
+    ['Item','Price (₹)','Cost (₹)','Sold per day','Margin per unit (₹)','Margin %','Earns per day (₹)']
+  ]);
+  ['B3','B5','B6','B7','B8','B9'].forEach(a=>I[a].z=rs);I.B10.z=pc;I.B11.z=pc;
+  for(let i=0;i<N;i++){
+    const r=14+i,it=d.items[i]||{name:'',price:0,cost:0,qty:0};
+    I['A'+r]=C(it.name);I['B'+r]=C(it.price,rs);I['C'+r]=C(it.cost,rs);I['D'+r]=C(it.qty,'0');
+    I['E'+r]=F(`B${r}-C${r}`,it.price-it.cost,rs);
+    I['F'+r]=F(`IF(B${r}>0,E${r}/B${r},0)`,it.price>0?(it.price-it.cost)/it.price:0,pc);
+    I['G'+r]=F(`E${r}*D${r}`,(it.price-it.cost)*it.qty,rs);
+  }
+  I['!ref']='A1:G18';I['!cols']=[{wch:44},{wch:16},{wch:12},{wch:12},{wch:18},{wch:11},{wch:17}];
+  // Card sheet
+  const S="Inputs!";
+  const fixedPer100=m.fixed/m.sales*100;
+  const rows=[
+    ['FinanceCard: '+d.name],
+    ['Monthly sales',F(`${S}B3*${S}B4`,m.sales,rs)],
+    ['Raw material as % of sales',F(`IFERROR(${S}B5/B2,0)`,m.rawPct,pc)],
+    ['Online commission as % of sales',F(`${S}B10*${S}B11`,m.commPct,pc)],
+    ['Left after raw material & commission (per ₹1)',F('1-B3-B4',m.contrib,pc)],
+    ['Fixed costs per month',F(`SUM(${S}B6:B9)`,m.fixed,rs)],
+    [],
+    ['1. Daily break-even sale',F('IF(B5>0,B6/B5/'+S+'B4,"Not reachable")',m.beDaily??0,rs)],
+    ['2. Break-even working day of the month',F('IF(B5>0,ROUNDUP(B6/('+S+'B3*B5),0),"Not reachable")',m.beDay??0,'0')],
+    ['3. You keep out of every ₹100 sale',F('100*B5-B6/B2*100',m.keep,r1)],
+    ['    Raw material',F('B3*100',m.rawPct*100,r1)],
+    ['    Online commission',F('B4*100',m.commPct*100,r1)],
+    ['    Rent',F(`${S}B6/B2*100`,d.rent/m.sales*100,r1)],
+    ['    Staff',F(`${S}B7/B2*100`,d.staff/m.sales*100,r1)],
+    ['    Utilities & other',F(`${S}B8/B2*100`,d.util/m.sales*100,r1)],
+    ['    Loan EMI',F(`${S}B9/B2*100`,d.emi/m.sales*100,r1)],
+    ['4. Top earning item (per day)',F(`IFERROR(INDEX(${S}A14:A18,MATCH(MAX(${S}G14:G18),${S}G14:G18,0)),"")`,0)],
+    ['   Top selling item (by quantity)',F(`IFERROR(INDEX(${S}A14:A18,MATCH(MAX(${S}D14:D18),${S}D14:D18,0)),"")`,0)],
+    ['5. Kept per ₹100 counter order',F('100-B3*100-B6/B2*100',m.counter,r1)],
+    ['   Kept per ₹100 online order',F(`B19-${S}B11*100`,m.online,r1)],
+    [],
+    ['Monthly profit / (loss)',F('B2*B5-B6',m.profit,rs)]
+  ];
+  const K=X.aoa_to_sheet(rows.map(r=>r.map(c=>c&&typeof c==='object'?null:c)));
+  rows.forEach((r,i)=>{if(r[1]&&typeof r[1]==='object')K['B'+(i+1)]=r[1]});
+  // text results for item names
+  K.B17={t:'s',f:K.B17.f,v:m.topEarn?m.topEarn.name:''};K.B18={t:'s',f:K.B18.f,v:m.topSell?m.topSell.name:''};
+  K['!ref']='A1:B22';K['!cols']=[{wch:46},{wch:20}];
+  const wb=X.book_new();X.book_append_sheet(wb,K,'FinanceCard');X.book_append_sheet(wb,I,'Inputs');
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  return new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
