@@ -14,6 +14,8 @@
 <style>
 :root{--navy:#0B1F3A;--navy2:#13294B;--or:#FF6B2C;--or2:#FFF1EA;--bg:#F5F6F8;--card:#fff;--ink:#14171F;--mut:#6B7280;--line:#E3E6EB;--good:#0F8A5F;--bad:#C2410C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
 header h1{margin:0;font-size:22px;letter-spacing:.2px}header h1 b{color:var(--or)}
@@ -22,67 +24,69 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
 .sec{background:var(--card);border-radius:16px;padding:14px 14px 6px;margin-bottom:14px;border:1px solid var(--line)}
 .sec h2{margin:0 0 10px;font-size:15px;color:var(--navy)}
 .sec h2 span{color:var(--mut);font-weight:500;font-size:12px}
-label{display:block;margin-bottom:10px}
+label{display:block;margin-bottom:10px;min-width:0}
 label>span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 10px;min-width:0;width:100%}
 .inp:focus-within{border-color:var(--navy)}
 .inp i{font-style:normal;color:var(--mut);font-size:14px}
-.inp input{flex:1;border:0;outline:0;font:500 16px system-ui,sans-serif;padding:11px 6px;background:transparent;min-width:0;color:var(--ink)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.inp input{-webkit-appearance:none;appearance:none;border-radius:0;box-shadow:none;width:100%;flex:1 1 0;border:0;outline:0;font:500 16px system-ui,sans-serif;padding:11px 6px;background:transparent;min-width:0;color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .item{border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
-.item .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.btn{width:100%;border:0;border-radius:14px;padding:15px;font:700 16px system-ui,sans-serif;background:var(--navy);color:#fff;cursor:pointer}
+.item .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{-webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:14px;padding:15px;font:700 16px system-ui,sans-serif;background:var(--navy);color:#fff;cursor:pointer}
 .btn.or{background:var(--or)}
 .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 .btns{display:grid;gap:10px;margin:14px 0}
-.btns.two{grid-template-columns:1fr 1fr}
+.btns.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .err{background:#FDECEC;color:#9B1C1C;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;display:none}
 #out{display:none}
-.wrap{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff}
+.wrap{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;width:100%}
+.wrap #card{position:absolute;top:0;left:0}
+#shot{position:fixed;left:-10000px;top:0;width:794px}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
 /* ---------- the card (A4 @ 794px) ---------- */
-#card{width:794px;background:#fff;color:#14171F;font:13px/1.45 "Helvetica Neue",Arial,sans-serif;transform-origin:top left}
-#card .top{background:#0B1F3A;color:#fff;padding:26px 34px 22px;display:flex;justify-content:space-between;align-items:flex-end}
-#card .brand{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
-#card .brand b{color:#FF6B2C}
-#card .title{font-size:30px;font-weight:800;margin-top:4px}
-#card .title b{color:#FF6B2C}
-#card .biz{text-align:right}
-#card .biz .n{font-size:18px;font-weight:700}
-#card .biz .d{font-size:12px;opacity:.75;margin-top:2px}
-#card .body{padding:22px 34px 18px}
-#card .note{font-size:11.5px;color:#6B7280;margin-bottom:14px}
-#card .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#card .tile{border:1px solid #E3E6EB;border-radius:12px;padding:14px 16px}
-#card .tile.hero{background:#0B1F3A;color:#fff;border:0}
-#card .tile .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6B7280;font-weight:700}
-#card .tile.hero .k{color:#FFB48F}
-#card .tile .v{font-size:28px;font-weight:800;margin:4px 0 2px;color:#0B1F3A}
-#card .tile.hero .v{color:#fff}
-#card .tile .s{font-size:12.5px;color:#374151}
-#card .tile.hero .s{color:#D6DCE6}
-#card .num{display:inline-block;background:#FF6B2C;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px;margin-right:6px;font-weight:800}
-#card .full{grid-column:1/-1}
-#card .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px;background:#eee}
-#card .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;font-size:12px}
-#card .legend div{display:flex;align-items:center;gap:6px}
-#card .legend em{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
-#card table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
-#card th{text-align:right;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#6B7280;border-bottom:1.5px solid #E3E6EB;padding:6px 6px}
-#card th:first-child,#card td:first-child{text-align:left}
-#card td{text-align:right;padding:6px 6px;border-bottom:1px solid #F0F1F4}
-#card tr.top1 td{background:#FFF1EA;font-weight:700}
-#card .tag{font-size:10px;background:#0F8A5F;color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
-#card .tag.sell{background:#13294B}
-#card .cmp{display:flex;gap:12px;margin-top:8px}
-#card .cmp div{flex:1;background:#F5F6F8;border-radius:10px;padding:10px 12px}
-#card .cmp b{display:block;font-size:22px;color:#0B1F3A}
-#card .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
-#card .pl div{background:#F5F6F8;border-radius:10px;padding:10px 12px}
-#card .pl b{display:block;font-size:18px;color:#0B1F3A}
-#card .pos{color:#0F8A5F!important}#card .neg{color:#C2410C!important}
-#card .foot{border-top:1px solid #E3E6EB;margin:0 34px;padding:12px 0 22px;font-size:11px;color:#6B7280;display:flex;justify-content:space-between}
-#card .foot b{color:#0B1F3A}
+.fcard{width:794px;background:#fff;color:#14171F;font:13px/1.45 "Helvetica Neue",Arial,sans-serif;transform-origin:top left}
+.fcard .top{background:#0B1F3A;color:#fff;padding:26px 34px 22px;display:flex;justify-content:space-between;align-items:flex-end}
+.fcard .brand{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+.fcard .brand b{color:#FF6B2C}
+.fcard .title{font-size:30px;font-weight:800;margin-top:4px}
+.fcard .title b{color:#FF6B2C}
+.fcard .biz{text-align:right}
+.fcard .biz .n{font-size:18px;font-weight:700}
+.fcard .biz .d{font-size:12px;opacity:.75;margin-top:2px}
+.fcard .body{padding:22px 34px 18px}
+.fcard .note{font-size:11.5px;color:#6B7280;margin-bottom:14px}
+.fcard .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fcard .tile{border:1px solid #E3E6EB;border-radius:12px;padding:14px 16px}
+.fcard .tile.hero{background:#0B1F3A;color:#fff;border:0}
+.fcard .tile .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6B7280;font-weight:700}
+.fcard .tile.hero .k{color:#FFB48F}
+.fcard .tile .v{font-size:28px;font-weight:800;margin:4px 0 2px;color:#0B1F3A}
+.fcard .tile.hero .v{color:#fff}
+.fcard .tile .s{font-size:12.5px;color:#374151}
+.fcard .tile.hero .s{color:#D6DCE6}
+.fcard .num{display:inline-block;background:#FF6B2C;color:#fff;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px;margin-right:6px;font-weight:800}
+.fcard .full{grid-column:1/-1}
+.fcard .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 8px;background:#eee}
+.fcard .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;font-size:12px}
+.fcard .legend div{display:flex;align-items:center;gap:6px}
+.fcard .legend em{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.fcard table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.fcard th{text-align:right;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#6B7280;border-bottom:1.5px solid #E3E6EB;padding:6px 6px}
+.fcard th:first-child,.fcard td:first-child{text-align:left}
+.fcard td{text-align:right;padding:6px 6px;border-bottom:1px solid #F0F1F4}
+.fcard tr.top1 td{background:#FFF1EA;font-weight:700}
+.fcard .tag{font-size:10px;background:#0F8A5F;color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.fcard .tag.sell{background:#13294B}
+.fcard .cmp{display:flex;gap:12px;margin-top:8px}
+.fcard .cmp div{flex:1;background:#F5F6F8;border-radius:10px;padding:10px 12px}
+.fcard .cmp b{display:block;font-size:22px;color:#0B1F3A}
+.fcard .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.fcard .pl div{background:#F5F6F8;border-radius:10px;padding:10px 12px}
+.fcard .pl b{display:block;font-size:18px;color:#0B1F3A}
+.fcard .pos{color:#0F8A5F!important}.fcard .neg{color:#C2410C!important}
+.fcard .foot{border-top:1px solid #E3E6EB;margin:0 34px;padding:12px 0 22px;font-size:11px;color:#6B7280;display:flex;justify-content:space-between}
+.fcard .foot b{color:#0B1F3A}
 </style>
 </head>
 <body>
@@ -141,12 +145,13 @@ label>span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
     <button class="btn ghost" id="dlXls">Excel (.xlsx)</button>
     <button class="btn ghost" id="shareImg">Share image</button>
   </div>
-  <div class="wrap" id="wrap"><div id="card"></div></div>
+  <div class="wrap" id="wrap"><div id="card" class="fcard"></div></div>
   <p class="hint">Preview of the PDF (A4)</p>
   <div class="btns"><button class="btn ghost" id="back">← Edit numbers</button></div>
 </div>
 </main>
 
+<div id="shot"></div>
 <script src="lib/html2canvas.min.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
 <script src="lib/xlsx.full.min.js"></script>
@@ -277,7 +282,7 @@ function cardHTML(d,m){
 }
 
 let D,M;
-function fit(){const w=$('wrap').clientWidth;const s=w/794;$('card').style.transform=`scale(${s})`;$('wrap').style.height=($('card').offsetHeight*s)+'px'}
+function fit(){const w=$('wrap').clientWidth;if(!w)return;const s=w/794;$('card').style.transform=`scale(${s})`;$('wrap').style.height=($('card').offsetHeight*s)+'px'}
 $('go').onclick=()=>{
   D=read();const e=validate(D);
   if(e){$('err').textContent=e;$('err').style.display='block';return}
@@ -298,8 +303,8 @@ $('sample').onclick=()=>{
 
 const fname=ext=>'FinanceCard_'+D.name.replace(/[^\w]+/g,'_').replace(/^_|_$/g,'')+'.'+ext;
 async function canvasOf(){
-  const c=$('card'),t=c.style.transform;c.style.transform='none';
-  try{return await html2canvas(c,{scale:2,backgroundColor:'#fff',windowWidth:794})}finally{c.style.transform=t}
+  const sh=$('shot');sh.innerHTML='<div class="fcard">'+$('card').innerHTML+'</div>';
+  try{return await html2canvas(sh.firstChild,{scale:2,backgroundColor:'#fff',windowWidth:794})}finally{sh.innerHTML=''}
 }
 async function pdfBlob(){
   const cv=await canvasOf();const {jsPDF}=window.jspdf;
